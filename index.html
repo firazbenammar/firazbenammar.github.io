@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Firaz Ben Ammar</title>
+<meta name="claude:search" content="CV en ligne d'un étudiant en BTS CIEL qui cherche une alternance en réseaux et cybersécurité. Page éditoriale à sections numérotées : profil, compétences, projets, parcours, CV à télécharger en PDF et contact. Fond bleu nuit quadrillé façon tableau de bord de sécurité, dégradé cyan-violet, bandeau terminal, titres animés en déchiffrement et curseur viseur. Aussi appelé portfolio, CV web ou résumé interactif.">
+<meta name="description" content="CV de Firaz Ben Ammar, étudiant en BTS CIEL en recherche d'alternance en réseaux et cybersécurité.">
+<meta property="og:title" content="Firaz Ben Ammar — CV réseaux & cybersécurité">
+<meta property="og:description" content="Étudiant en BTS CIEL, en recherche d'alternance en réseaux et cybersécurité.">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23070d1a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='url(%23g)'%3EFB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- ================================================================
+     1) MODIFIE TES INFORMATIONS ICI
+     Tout le contenu de la page ET du PDF vient de cet objet.
+     - Une liste vide [] ou un texte vide "" masque l'élément.
+     - photo : mets ta photo à côté de index.html et écris "photo.jpg"
+       (ou colle une image en "data:image/jpeg;base64,...").
+       Le bouton « Ajouter une photo » n'apparaît qu'en local, jamais en ligne.
+     ================================================================ -->
+<script>
+const CV = {
+  prenom: "Firaz",
+  nom: "Ben Ammar",
+  initiales: "FB",
+  photo: "",
+  diplomeCourt: "BTS CIEL",
+  statut: "Recherche d'alternance — BTS CIEL 2025-2027",
+  accroche: "Je recherche une alternance en",
+  accrocheAccent: "réseaux & cybersécurité",
+  titre: "Futur technicien",
+  titreAccent: "réseaux & cybersécurité",
+  profil: "Étudiant en 2e année de BTS CIEL et apprenti chez WG Consulting. Ma première année m'a donné des bases solides en programmation, réseaux et administration système : projets de routage sous Cisco Packet Tracer, machines virtuelles Debian, initiation à Active Directory et SSH. Sérieux, autonome et motivé, je veux mettre ces compétences en pratique en entreprise et continuer à progresser vers la cybersécurité.",
+
+  // Fiche d'infos affichée à côté du nom
+  fiche: [
+    ["Poste visé", "Technicien réseaux & cybersécurité, en alternance"],
+    ["Formation", "BTS CIEL — 2e année"],
+    ["Établissement", "CFA INSTA, La Défense"],
+    ["Domaines", "Réseaux · Systèmes · Cybersécurité"],
+    ["Région", "Île-de-France — Chilly-Mazarin (91)"]
+  ],
+
+  contact: {
+    telephone: "06 99 85 57 60",
+    email: "firazbenammar@gmail.com",
+    ville: "Chilly-Mazarin (91)"
+  },
+  // Ajoute tes liens quand tu les as (laisse "" pour masquer)
+  liens: [
+    { nom: "LinkedIn", url: "" },
+    { nom: "GitHub", url: "" },
+    { nom: "TryHackMe", url: "" }
+  ],
+
+  experiences: [
+    { poste: "Apprenti développeur mobile", entreprise: "WG Consulting", dates: "Depuis déc. 2025", type: "Alternance",
+      points: ["Participation au développement et à la maintenance d'applications en Java", "Correction de bugs sur des applications en production", "Prise en main des outils et logiciels de développement de l'équipe"] },
+    { poste: "Manutentionnaire", entreprise: "TASS", dates: "Juin – juil. 2025", type: "Job d'été",
+      points: ["Chargement et déchargement de marchandises", "Préparation et enlèvement des commandes"] },
+    { poste: "Apprenti développeur mobile", entreprise: "WG Consulting", dates: "Avril 2025", type: "Entreprise",
+      points: ["Développement d'une application mobile en Java"] },
+    { poste: "Apprenti technicien informatique", entreprise: "Acom IDF", dates: "Nov. 2024", type: "Entreprise",
+      points: ["Mise à jour des ordinateurs et installation de logiciels de contrôle à distance", "Intégration des postes à un autre domaine et mise en place de restrictions"] }
+  ],
+
+  // id : sert à relier une compétence à un projet (voir competences > projet)
+  projets: [
+    { id: "routage", titre: "Routage et configuration réseau", contexte: "Projet CFA INSTA · BTS CIEL", texte: "Conception et configuration de réseaux sous Cisco Packet Tracer : adressage IP, LAN/WAN, routage, services DHCP et DNS.", tags: ["Cisco Packet Tracer", "TCP/IP", "DHCP", "DNS"] },
+    { id: "vlan", titre: "Segmentation réseau par VLAN", contexte: "Projet CFA INSTA · BTS CIEL", texte: "Découpage d'un réseau en VLAN pour isoler les services et limiter la propagation des incidents.", tags: ["VLAN", "Switching", "Sécurité réseau"] },
+    { id: "linux", titre: "Serveurs Linux virtualisés", contexte: "Projet CFA INSTA · BTS CIEL", texte: "Création de machines virtuelles Debian, administration Linux et Windows, accès distant sécurisé en SSH, initiation à Active Directory.", tags: ["Debian", "Virtualisation", "SSH", "Active Directory"] }
+  ],
+
+  // Exemple : { nom: "SecNumacadémie (ANSSI)", detail: "MOOC cybersécurité", date: "2026" }
+  certifications: [],
+
+  formation: [
+    { diplome: "BTS CIEL — Cybersécurité, Informatique et réseaux", ecole: "CFA INSTA, La Défense", dates: "2025 – 2027", detail: "Passage en 2e année" },
+    { diplome: "Diplôme universitaire d'informatique", ecole: "", dates: "2024 – 2025", detail: "" },
+    { diplome: "Baccalauréat général", ecole: "Saint-Charles, Athis-Mons", dates: "2023 – 2024", detail: "" }
+  ],
+
+  // projet : id d'un projet ci-dessus pour créer un lien (ou "")
+  competences: [
+    { groupe: "Réseaux & systèmes", projet: "routage", items: [
+      ["TCP/IP, adressage IP", "notions"], ["LAN / WAN", "notions"], ["DHCP / DNS", "notions"], ["VLAN", "notions"],
+      ["Cisco Packet Tracer", "projets"], ["Linux Debian", "notions"], ["Windows Server", "notions"],
+      ["Active Directory", "notions"], ["SSH", "notions"], ["Virtualisation", "VM Debian"] ] },
+    { groupe: "Cybersécurité", projet: "vlan", items: [
+      ["Principes de cybersécurité", ""], ["Contrôle des accès", "notions"], ["Pare-feu / VPN", "notions"], ["SSL / TLS", "notions"] ] },
+    { groupe: "Développement", projet: "", items: [
+      ["Python", "intermédiaire"], ["HTML / CSS", "intermédiaire"], ["Java", "débutant"], ["JavaScript", "débutant"],
+      ["SQL", "débutant"], ["PHP", "débutant"], ["C / C++", "notions"], ["Git", "notions"] ] }
+  ],
+
+  langues: [["Anglais", "B2+/C1, courant"], ["Arabe", "B1+/B2, opérationnel"]],
+  atouts: ["Organisation", "Autonomie", "Travail en équipe", "Gestion des priorités"],
+  interets: ["Musculation"],
+
+  nomFichierPDF: "CV_Firaz_Ben_Ammar.pdf",
+  annee: "2026"
+};
+</script>
+
+<style>
+/* ================================================================
+   2) MODIFIE LE DESIGN ICI
+   VOICE  éditorial et posé, comme un dossier de candidature bien tenu
+   IDEA   un carnet de bord numéroté, avec un bandeau console pour le CV
+   PICTURE le nom qui se « déchiffre », la fiche d'identité avec la photo
+   COLOUR bleu nuit #070d1a sous un quadrillage cyan, dégradé cyan #38bdf8 → violet #a78bfa
+   TYPE   Inter, italique Instrument Serif pour l'accent, JetBrains Mono pour les numéros
+   ================================================================ */
+:root{
+  color-scheme:dark;
+  --accent:#38bdf8;          /* cyan principal (page + PDF) */
+  --accent2:#a78bfa;         /* violet du dégradé */
+  --accent-fort:#0284c7;     /* cyan foncé, utilisé pour le texte du PDF */
+  --side:#070d1a;            /* bleu nuit : bandeau CV + colonne du PDF */
+  --bg:#070d1a;
+  --paper:rgba(10,22,42,.78);
+  --ink:#e6eeff;
+  --muted:#9fb4d6;
+  --line:#1e3a5f;
+  --acc:#38bdf8;             /* accent utilisé pour le texte */
+  --ok:#22c55e;              /* vert du badge « disponible » */
+  --grid:rgba(56,189,248,.07); /* couleur du quadrillage */
+  --grid-size:48px;          /* taille des cases du quadrillage */
+  --grad:linear-gradient(90deg,var(--accent),var(--accent2));
+  --font:"Inter",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 700px at 78% 8%,#0f2a4a 0,transparent 60%),radial-gradient(900px 600px at 0% 60%,#0d1f3a 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 var(--font);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:var(--grid-size) var(--grid-size);-webkit-mask-image:radial-gradient(ellipse at 60% 20%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse at 60% 20%,#000 30%,transparent 85%)}
+main,footer{position:relative;z-index:1}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.num{font:600 13px var(--mono);color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a href="#profil" class="skip">Aller au contenu</a>
+
+<style>
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:6px;z-index:50}
+.skip:focus{left:12px}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{text-decoration:none;font-weight:700;margin-right:auto;white-space:nowrap}
+.brand span{font-weight:400;color:var(--muted)}
+header nav{display:flex;gap:2px 20px;flex-wrap:wrap}
+header nav a{text-decoration:none;font-size:14.5px;padding:10px 0;color:var(--muted);transition:color .2s}
+header nav a b{font:600 11px var(--mono);color:var(--acc);margin-right:5px}
+header nav a:hover{color:var(--ink)}
+.menu{display:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:14px var(--font)}
+@media (max-width:900px){
+  .menu{display:block}
+  header nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:8px max(5vw,18px) 16px}
+  header.open nav{display:flex}
+}
+</style>
+<header id="top">
+  <div class="wrap">
+    <a class="brand" href="#accueil" id="brand"></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Sections">
+      <a href="#profil"><b>01</b>Profil</a><a href="#competences"><b>02</b>Compétences</a><a href="#projets"><b>03</b>Projets</a><a href="#parcours"><b>04</b>Parcours</a><a href="#cv"><b>05</b>CV</a><a href="#contact"><b>06</b>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(48px,9vh,100px) 0 clamp(40px,7vh,80px)}
+.tag{display:inline-flex;align-items:center;gap:8px;font:13px var(--mono);color:#86efac;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35);padding:6px 12px;border-radius:99px}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{color:#fff;font-size:clamp(46px,7.2vw,96px);font-weight:800;letter-spacing:-.04em;line-height:.98;margin:22px 0 18px}
+.pitch{font-size:clamp(22px,2.6vw,32px);line-height:1.25;margin:0;max-width:22ch;min-height:2.5em}
+.pitch em{font:italic 1.18em/1 var(--serif);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.caret{display:inline-block;width:2px;height:.9em;background:var(--acc);vertical-align:-.08em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font:600 15px var(--font);border:0;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.solid{background:linear-gradient(90deg,#0ea5e9,#8b5cf6);color:#fff;box-shadow:0 10px 30px rgba(14,165,233,.28)}
+.btn.solid:hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #2b4872}
+.btn.line:hover{box-shadow:inset 0 0 0 1px var(--accent);color:#fff}
+.btn:focus-visible,.menu:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn[disabled]{opacity:.6}
+.msg{font-size:14px;color:var(--muted);margin-top:10px;min-height:1.4em}
+.idcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6),0 0 0 1px rgba(56,189,248,.05);backdrop-filter:blur(8px);position:relative}
+.idcard::before{content:"SECURITY_ID  ● ONLINE";position:absolute;top:-10px;right:18px;font:600 10.5px var(--mono);letter-spacing:.12em;color:#22c55e;background:var(--bg);padding:2px 8px;border:1px solid var(--line);border-radius:5px}
+.idhead{display:flex;gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px dashed var(--line)}
+.photo{position:relative;flex:none;width:96px;height:96px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#0ea5e9,#8b5cf6);display:grid;place-items:center}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .ini{font-size:34px;font-weight:800;color:#fff}
+.photo .scan{position:absolute;inset:0;background:linear-gradient(180deg,transparent 0,rgba(125,211,252,.45) 50%,transparent 52%);background-size:100% 220%;animation:scan 3.2s linear infinite;mix-blend-mode:screen}
+@keyframes scan{from{background-position:0 -120%}to{background-position:0 120%}}
+.idhead small{display:block;font:12px var(--mono);color:var(--muted)}
+.idhead strong{font-size:18px}
+.addphoto{margin-top:6px;font:12px var(--mono);color:var(--acc);background:none;border:1px dashed var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:34px}
+.kv{margin:14px 0 0;display:grid;gap:0}
+.kv div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv div:last-child{border-bottom:0}
+.kv dt{font:12.5px var(--mono);color:var(--muted);padding-top:2px}
+.kv dd{margin:0}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+@media (max-width:420px){.kv div{grid-template-columns:1fr;gap:0}}
+</style>
+<main id="accueil">
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <span class="tag"><i></i><span id="statut"></span></span>
+      <h1 id="nom"></h1>
+      <p class="pitch" id="pitch"></p>
+      <div class="actions">
+        <button class="btn solid pdf-btn" type="button">Télécharger le CV ↓</button>
+        <a class="btn line" href="#contact">Me contacter</a>
+        <button class="btn line pdf-btn" type="button" data-mode="impression" title="Fond blanc, idéal pour imprimer">Version impression ↓</button>
+      </div>
+      <div class="msg" role="status"></div>
+    </div>
+    <aside class="idcard rv" aria-label="Fiche d'identité">
+      <div class="idhead">
+        <div class="photo" id="photo"><span class="ini" id="ini"></span><span class="scan" aria-hidden="true"></span></div>
+        <div><small>identité</small><strong id="idname"></strong>
+          <div><button class="addphoto" id="addphoto" type="button" hidden>+ Ajouter une photo</button><input type="file" id="photofile" accept="image/*" hidden></div>
+        </div>
+      </div>
+      <dl class="kv" id="fiche"></dl>
+    </aside>
+  </section>
+
+<style>
+.sec{padding:clamp(56px,9vh,96px) 0 0}
+.sechead{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;align-items:baseline;border-top:1px solid #2b4872;padding-top:18px;margin-bottom:34px}
+.sechead .num{font-size:15px}
+.sec h2,.console h2{color:#fff;font-size:clamp(32px,4.2vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0}
+.sec .intro{grid-column:2;color:var(--muted);margin:10px 0 0;max-width:64ch;font-size:17px}
+.body{margin-left:106px}
+@media (max-width:700px){.sechead{grid-template-columns:1fr;gap:4px}.sec .intro{grid-column:1}.body{margin-left:0}}
+.profil{font-size:clamp(18px,1.8vw,21px);line-height:1.6;max-width:62ch;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:13.5px;border:1px solid #1a3354;background:#0b1a31;padding:6px 12px;border-radius:99px}
+.chip small{color:var(--muted);margin-left:6px}
+.doms{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.dom{display:grid;grid-template-columns:44px minmax(0,240px) minmax(0,1fr);gap:8px 20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.dom>div{display:contents}
+@media (max-width:760px){.dom{grid-template-columns:44px minmax(0,1fr)}.dom .chips{grid-column:2}}
+.dom h3{margin:0 0 10px;font-size:19px}
+.dom h3 a{display:block;font:500 13px var(--mono);color:var(--acc);text-decoration:none;margin-top:6px;white-space:nowrap}
+.dom h3 a:hover{text-decoration:underline}
+.dom .chips{margin-top:0}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+  <section class="sec" id="profil">
+    <div class="sechead"><span class="num">01</span><h2 class="scr">Profil</h2></div>
+    <div class="body rv">
+      <p class="profil" id="profiltxt"></p>
+      <div class="chips" id="atouts"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="competences">
+    <div class="sechead"><span class="num">02</span><div><h2 class="scr">Compétences</h2></div></div>
+    <ol class="doms body" id="doms"></ol>
+  </section>
+
+<style>
+.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.proj{backdrop-filter:blur(6px);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.proj:hover,.proj:target{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 18px 40px -20px rgba(56,189,248,.25)}
+.proj .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.proj .meta{font:12.5px var(--mono);color:var(--muted)}
+.proj h3{margin:0;font-size:21px;line-height:1.2}
+.proj p{margin:0;color:var(--muted)}
+.proj .tools{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font:12.5px var(--mono);color:var(--acc)}
+.list{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.item .d{font:13px var(--mono);color:var(--muted);padding-top:4px;white-space:nowrap}
+.item h3{margin:0;font-size:19px}
+.item .org{font-weight:600}.item .type{font:12px var(--mono);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);padding:2px 8px;border-radius:99px;margin-left:8px;white-space:nowrap}
+.item ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}.item li{margin:2px 0}
+.item p{margin:4px 0 0;color:var(--muted)}
+.sub{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:40px 0 4px}
+@media (max-width:640px){.item{grid-template-columns:1fr}}
+</style>
+  <section class="sec" id="projets">
+    <div class="sechead"><span class="num">03</span><h2 class="scr">Projets phares</h2></div>
+    <div class="projs body" id="projs"></div>
+  </section>
+
+  <section class="sec" id="parcours">
+    <div class="sechead"><span class="num">04</span><h2 class="scr">Parcours</h2></div>
+    <div class="body">
+      <div class="sub" style="margin-top:0">Expériences</div>
+      <ol class="list" id="exps"></ol>
+      <div id="certwrap" hidden><div class="sub">Certifications &amp; labs</div><ol class="list" id="certs"></ol></div>
+      <div class="sub">Formation</div>
+      <ol class="list" id="forms"></ol>
+    </div>
+  </section>
+</div>
+
+<style>
+.console{background:rgba(4,8,18,.85);border-block:1px solid var(--line);color:#cbd5e1;margin-top:clamp(64px,10vh,110px);position:relative;overflow:hidden}
+.console::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:calc(var(--grid-size)/2) calc(var(--grid-size)/2);pointer-events:none}
+.console .wrap{position:relative;padding-top:clamp(56px,9vh,96px);padding-bottom:clamp(56px,9vh,96px)}
+.console .sechead{border-top-color:#2b3a55}
+.console h2{color:#fff}.console .num{color:var(--accent)}
+.cvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.term{background:#050c18;border:1px solid var(--line);box-shadow:0 0 50px rgba(56,189,248,.08);border-radius:12px;font:14px/1.8 var(--mono);overflow:hidden}
+.term .bar{display:flex;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:#6b86ad;align-items:center}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#1a3354}
+.term .out{padding:18px 20px;color:#bae6fd;min-height:240px}
+.term .p{color:var(--accent)}
+.console .kv div{border-color:#22304a}.console .kv dt{color:#7f93b0}.console .kv dd{color:#e2e8f0}
+.console .chips .chip{background:#132036;border-color:#22304a;color:#cbd5e1}
+.console .chip small{color:#7f93b0}
+.console .msg{color:#9fb0c8}
+@media (max-width:860px){.cvgrid{grid-template-columns:1fr}}
+</style>
+<section class="console" id="cv">
+  <div class="wrap">
+    <div class="sechead"><span class="num">05</span><h2 class="scr">Curriculum vitæ</h2></div>
+    <div class="cvgrid body">
+      <div class="term rv" aria-label="Résumé en ligne de commande">
+        <div class="bar"><i></i><i></i><i></i>&nbsp; bash — cv</div>
+        <div class="out" id="term"></div>
+      </div>
+      <div class="rv">
+        <dl class="kv" id="cvkv"></dl>
+        <div class="sub" style="color:#7f93b0">Langues</div>
+        <div class="chips" id="langues" style="margin-top:8px"></div>
+        <div class="actions">
+          <button class="btn solid pdf-btn" type="button">Télécharger le PDF ↓</button>
+          <button class="btn line pdf-btn" type="button" data-mode="impression">Version impression ↓</button>
+        </div>
+        <div class="msg" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{padding-bottom:40px}
+.big{display:inline-block;color:#fff;font-size:clamp(24px,4.4vw,52px);font-weight:800;letter-spacing:-.03em;text-decoration:none;border-bottom:3px solid transparent;border-image:var(--grad) 1;line-height:1.15;overflow-wrap:anywhere;margin:6px 0 28px}
+.big:hover{color:var(--acc)}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px}
+.links a{text-decoration:none;font-weight:600}.links a:hover{color:var(--acc)}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:22px 0;font-size:13.5px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{text-decoration:none}footer a:hover{color:var(--acc)}
+</style>
+<div class="wrap">
+  <section class="sec contact" id="contact">
+    <div class="sechead"><span class="num">06</span><h2 class="scr">Travaillons ensemble</h2></div>
+    <div class="body rv">
+      <p style="margin:0;color:var(--muted)">Écrivez-moi :</p>
+      <a class="big" id="bigmail" href="#"></a>
+      <dl class="kv" id="ckv" style="max-width:620px"></dl>
+      <div class="links" id="liens"></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap"><span id="foot"></span><a href="#top">Haut de page ↑</a></div></footer>
+
+<!-- Curseur personnalisé -->
+<style>
+html.cc,html.cc *{cursor:none!important}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .2s}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--accent)}
+.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--accent);transition:opacity .2s,width .25s,height .25s,margin .25s,background .25s,border-radius .25s}
+.cur-ring::before,.cur-ring::after{content:"";position:absolute;background:var(--accent);opacity:.7}
+.cur-ring::before{left:50%;top:-7px;width:1.5px;height:6px;margin-left:-.75px;box-shadow:0 39px 0 var(--accent)}
+.cur-ring::after{top:50%;left:-7px;height:1.5px;width:6px;margin-top:-.75px;box-shadow:39px 0 0 var(--accent)}
+.cur-ring.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(56,189,248,.12);border-color:var(--accent2);border-radius:12px}
+.cur-ring.big::before,.cur-ring.big::after{opacity:0}
+.cur-ring.down{width:24px;height:24px;margin:-12px 0 0 -12px}
+.cc .cur-dot.on,.cc .cur-ring.on{opacity:1}
+</style>
+<div class="cur-dot" aria-hidden="true"></div><div class="cur-ring" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fullName = `${CV.prenom} ${CV.nom}`;
+const okUrl = u => /^https?:\/\//.test(u || "");
+const c = CV.contact;
+const kv = rows => rows.filter(r => r[1]).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+const liens = CV.liens.filter(l => okUrl(l.url));
+
+/* ---------- Rendu de la page à partir de CV ---------- */
+$("#brand").innerHTML = `${esc(fullName)} <span>· ${esc(CV.diplomeCourt)}</span>`;
+$("#statut").textContent = CV.statut;
+$("#nom").dataset.text = fullName; $("#nom").textContent = fullName; $("#nom").setAttribute("aria-label", fullName);
+$("#idname").textContent = fullName;
+$("#ini").textContent = CV.initiales;
+$("#fiche").innerHTML = kv([...CV.fiche, ["Contact", c.email]]);
+$("#profiltxt").textContent = CV.profil;
+$("#atouts").innerHTML = [...CV.atouts, ...CV.interets].map(a => `<span class="chip">${esc(a)}</span>`).join("");
+const projIdx = id => CV.projets.findIndex(p => p.id === id);
+$("#doms").innerHTML = CV.competences.map((g, i) => {
+  const pi = projIdx(g.projet);
+  const link = pi >= 0 ? `<a href="#p-${esc(g.projet)}">voir projet ${pad(pi + 1)} →</a>` : "";
+  return `<li class="dom rv"><span class="num">${pad(i + 1)}</span><div><h3>${esc(g.groupe)}${link}</h3><div class="chips">${g.items.map(([n, l]) => `<span class="chip">${esc(n)}${l ? `<small>${esc(l)}</small>` : ""}</span>`).join("")}</div></div></li>`;
+}).join("");
+$("#projs").innerHTML = CV.projets.map((p, i) => `<article class="proj rv" id="p-${esc(p.id)}"><div class="top"><span class="num">${pad(i + 1)}</span><span class="meta">${esc(p.contexte)}</span></div><h3>${esc(p.titre)}</h3><p>${esc(p.texte)}</p><div class="tools">${p.tags.map(esc).join(" · ")}</div></article>`).join("");
+if (!CV.projets.length) $("#projets").hidden = true;
+$("#exps").innerHTML = CV.experiences.map(e => `<li class="item rv"><div class="d">${esc(e.dates)}</div><div><h3>${esc(e.poste)}</h3><span class="org">${esc(e.entreprise)}</span>${e.type ? `<span class="type">${esc(e.type)}</span>` : ""}<ul>${e.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div></li>`).join("");
+if (CV.certifications.length) {
+  $("#certwrap").hidden = false;
+  $("#certs").innerHTML = CV.certifications.map(x => `<li class="item rv"><div class="d">${esc(x.date)}</div><div><h3>${esc(x.nom)}</h3><p>${esc(x.detail)}</p></div></li>`).join("");
+}
+$("#forms").innerHTML = CV.formation.map(f => `<li class="item rv"><div class="d">${esc(f.dates)}</div><div><h3>${esc(f.diplome)}</h3><p>${esc([f.ecole, f.detail].filter(Boolean).join(" · "))}</p></div></li>`).join("");
+$("#cvkv").innerHTML = kv([["Formation", CV.formation[0]?.diplome], ["Établissement", CV.formation[0]?.ecole], ["Expérience", CV.experiences[0] ? `${CV.experiences[0].poste} · ${CV.experiences[0].entreprise}` : ""], ["Localisation", c.ville], ["E-mail", c.email]]);
+$("#langues").innerHTML = CV.langues.map(([n, l]) => `<span class="chip">${esc(n)}<small>${esc(l)}</small></span>`).join("");
+$("#bigmail").textContent = c.email; $("#bigmail").href = "mailto:" + c.email;
+$("#ckv").innerHTML = kv([["Poste visé", CV.fiche.find(f => f[0] === "Poste visé")?.[1]], ["Téléphone", c.telephone], ["Localisation", c.ville]]);
+$("#liens").innerHTML = liens.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.nom)} ↗</a>`).join("");
+$("#foot").textContent = `© ${CV.annee} ${fullName} · ${CV.diplomeCourt} · ${CV.formation[0]?.ecole?.split(",")[0] || ""}`;
+
+/* Menu mobile */
+const hdr = $("header"), mb = $(".menu");
+mb.addEventListener("click", () => { const o = hdr.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
+$("#nav").addEventListener("click", e => { if (e.target.closest("a")) { hdr.classList.remove("open"); mb.setAttribute("aria-expanded", false); } });
+
+/* ---------- Photo ---------- */
+const photoBox = $("#photo");
+function setPhoto(src) {
+  if (!src) return;
+  photoBox.querySelector("img")?.remove();
+  const img = new Image(); img.alt = "Photo de " + fullName; img.src = src;
+  photoBox.prepend(img); $("#ini").hidden = true;
+}
+let stored = null;
+try { stored = localStorage.getItem("cv-photo"); } catch (e) {}
+if (CV.photo) setPhoto(CV.photo);
+else if (location.protocol === "file:" || window.claude) { $("#addphoto").hidden = false; if (stored) setPhoto(stored); }
+$("#addphoto").addEventListener("click", () => $("#photofile").click());
+$("#photofile").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { setPhoto(r.result); try { localStorage.setItem("cv-photo", r.result); } catch (err) {} };
+  r.readAsDataURL(f);
+});
+
+/* ---------- Animations ---------- */
+const glyphs = "!<>-_\\/[]{}=+*^?#01$%&";
+function scramble(el) {
+  const final = el.dataset.text || el.textContent; el.dataset.text = final;
+  if (reduced) { el.textContent = final; return; }
+  const dur = Math.min(46, 20 + final.length); let f = 0;
+  (function tick() {
+    const shown = (f / dur) * final.length;
+    el.textContent = [...final].map((ch, i) => ch === " " || i < shown ? ch : glyphs[(Math.random() * glyphs.length) | 0]).join("");
+    if (f++ < dur) requestAnimationFrame(tick); else el.textContent = final;
+  })();
+}
+function typePitch() {
+  const el = $("#pitch"), a = CV.accroche + " ", b = CV.accrocheAccent, all = a + b + ".";
+  const render = i => { const t = all.slice(0, i); return esc(t.slice(0, a.length)) + (i > a.length ? `<em>${esc(t.slice(a.length, a.length + b.length))}</em>${esc(t.slice(a.length + b.length))}` : ""); };
+  if (reduced) { el.innerHTML = render(all.length); return; }
+  let i = 0;
+  (function step() { el.innerHTML = render(i) + '<span class="caret"></span>'; if (i++ < all.length) setTimeout(step, 32 + Math.random() * 40); })();
+}
+let termDone = false;
+function typeTerm() {
+  if (termDone) return; termDone = true;
+  const lines = [
+    ["cmd", "whoami"], ["out", `${fullName} — ${CV.titre} ${CV.titreAccent}`],
+    ["cmd", "cat statut.txt"], ["out", "[OK] " + CV.statut],
+    ...(CV.experiences[0] ? [["out", `[OK] ${CV.experiences[0].poste} · ${CV.experiences[0].entreprise} · ${CV.experiences[0].dates}`]] : []),
+    ["cmd", "ls competences/"], ["out", CV.competences.map(g => g.groupe.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_")).join("  ")],
+    ["cmd", `./export --pdf ${CV.nomFichierPDF}`], ["out", "prêt — cliquez sur « Télécharger le PDF »"]
+  ];
+  const out = $("#term");
+  const html = n => lines.slice(0, n).map(([k, t]) => k === "cmd" ? `<div><span class="p">$</span> ${esc(t)}</div>` : `<div>${esc(t)}</div>`).join("");
+  if (reduced) { out.innerHTML = html(lines.length); return; }
+  let n = 0; (function step() { out.innerHTML = html(n) + '<div><span class="p">$</span> <span class="caret"></span></div>'; if (n++ < lines.length) setTimeout(step, 380); })();
+}
+scramble($("#nom"));
+setTimeout(typePitch, 450);
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+  if (!en.isIntersecting) return;
+  const t = en.target;
+  if (t.classList.contains("scr")) scramble(t); else t.classList.add("on");
+  if (t.classList.contains("term")) typeTerm();
+  io.unobserve(t);
+}), { threshold: .15 });
+document.querySelectorAll(".sec .scr, .console .scr, .rv").forEach(el => io.observe(el));
+
+/* ---------- Curseur personnalisé ---------- */
+if (matchMedia("(pointer: fine)").matches && !reduced) {
+  document.documentElement.classList.add("cc");
+  const dot = $(".cur-dot"), ring = $(".cur-ring");
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; dot.classList.add("on"); ring.classList.add("on"); });
+  document.addEventListener("mouseleave", () => { dot.classList.remove("on"); ring.classList.remove("on"); });
+  addEventListener("mousedown", () => ring.classList.add("down"));
+  addEventListener("mouseup", () => ring.classList.remove("down"));
+  document.addEventListener("mouseover", e => ring.classList.toggle("big", !!e.target.closest("a,button,.chip,.proj")));
+  (function loop() {
+    rx += (mx - rx) * .18; ry += (my - ry) * .18;
+    dot.style.transform = `translate(${mx}px,${my}px)`;
+    ring.style.transform = `translate(${rx}px,${ry}px)`;
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* ---------- Génération du PDF (texte réel, lisible par les logiciels de recrutement) ---------- */
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const rgb = h => { h = h.replace("#", ""); if (h.length === 3) h = [...h].map(x => x + x).join(""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+const clean = s => String(s ?? "").replace(/[—–]/g, "-").replace(/[’‘]/g, "'").replace(/[“”«»]/g, '"').replace(/ᵉ/g, "e").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/…/g, "...").replace(/[^\x00-\xFF]/g, "");
+
+function photoData() {
+  const img = photoBox.querySelector("img");
+  if (!img || !img.complete || !img.naturalWidth) return null;
+  try {
+    const s = 400, cv = document.createElement("canvas"); cv.width = cv.height = s;
+    const x = cv.getContext("2d"), m = Math.min(img.naturalWidth, img.naturalHeight);
+    x.fillStyle = "#0a162a"; x.fillRect(0, 0, s, s);
+    x.beginPath(); x.roundRect ? x.roundRect(0, 0, s, s, 56) : x.rect(0, 0, s, s); x.clip();
+    x.drawImage(img, (img.naturalWidth - m) / 2, (img.naturalHeight - m) / 2, m, m, 0, 0, s, s);
+    return cv.toDataURL("image/jpeg", .9);
+  } catch (e) { return null; }
+}
+
+function buildPDF(mode = "ecran") {
+  const PRINT = mode === "impression";
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  /* Couleurs lues dans le bloc design (2) : le PDF suit le site */
+  const A = rgb(css("--accent")), V = rgb(css("--accent2")), BG = rgb(css("--side")), LN = rgb(css("--line"));
+  const INK = rgb(css("--ink")), MU = rgb(css("--muted")), OK = rgb(css("--ok"));
+  const WHITE = [255, 255, 255], TXT = [197, 211, 234], PANEL = [10, 22, 42];
+  const W = 210, H = 297, SB = 66, L = 9, LW = SB - 18, R = SB + 10, RW = W - R - 11;
+  const pt = 0.3528;
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const op = o => doc.setGState(new doc.GState({ opacity: o }));
+  const grad = (x, y, w, h, steps = 36) => { const sw = w / steps; for (let i = 0; i < steps; i++) { doc.setFillColor(...mix(A, V, steps > 1 ? i / (steps - 1) : .5)); doc.rect(x + i * sw, y, sw + .05, h, "F"); } };
+  const page = () => {
+    if (PRINT) { doc.setFillColor(255, 255, 255); doc.rect(0, 0, W, H, "F"); }
+    else {
+      doc.setFillColor(...BG); doc.rect(0, 0, W, H, "F");
+      op(.14); doc.setFillColor(15, 42, 74);
+      [70, 55, 40, 26].forEach(r => doc.circle(170, 30, r, "F"));
+      op(1);
+    }
+    doc.setDrawColor(...(PRINT ? [238, 242, 247] : mix(BG, A, .09))); doc.setLineWidth(.12);
+    for (let x = SB; x <= W; x += 8) doc.line(x, 0, x, H);
+    for (let y = 0; y <= H; y += 8) doc.line(SB, y, W, y);
+    doc.setFillColor(...PANEL); doc.rect(0, 0, SB, H, "F");
+    doc.setDrawColor(...LN); doc.setLineWidth(.3); doc.line(SB, 0, SB, H);
+    grad(0, 0, W, 1.4);
+  };
+  page();
+
+  /* ---------- Colonne gauche ---------- */
+  let y = 15;
+  const ph = photoData();
+  if (ph) doc.addImage(ph, "JPEG", L, y, 32, 32);
+  else {
+    for (let i = 0; i < 32; i++) { doc.setFillColor(...mix([14, 165, 233], [139, 92, 246], i / 31)); doc.rect(L + i, y, 1.05, 32, "F"); }
+    doc.setFont("helvetica", "bold"); doc.setFontSize(22); doc.setTextColor(...WHITE);
+    doc.text(clean(CV.initiales), L + 16, y + 19.5, { align: "center" });
+  }
+  doc.setFont("courier", "bold"); doc.setFontSize(6.5); doc.setTextColor(...OK);
+  doc.setFillColor(...OK); doc.circle(L + 1, y + 36.2, .7, "F");
+  doc.text("ONLINE", L + 3, y + 37);
+  y += 46;
+  const lhead = t => {
+    doc.setFont("courier", "bold"); doc.setFontSize(7.6); doc.setTextColor(...A);
+    doc.text("// " + clean(t).toUpperCase(), L, y); y += 1.8;
+    doc.setDrawColor(...LN); doc.setLineWidth(.2); doc.line(L, y, L + LW, y); y += 4;
+  };
+  const ltext = (t, size = 8.3, col = TXT, style = "normal") => {
+    doc.setFont("helvetica", style); doc.setFontSize(size); doc.setTextColor(...col);
+    const lines = doc.splitTextToSize(clean(t), LW); doc.text(lines, L, y); y += lines.length * size * pt * 1.45;
+  };
+  lhead("Contact");
+  [c.telephone, c.email, c.ville].filter(Boolean).forEach(t => ltext(t, 8.3, INK));
+  liens.forEach(l => ltext(l.nom + " : " + l.url.replace(/^https?:\/\//, ""), 7.4, A));
+  y += 3.5;
+  CV.competences.forEach(g => {
+    lhead(g.groupe);
+    g.items.forEach(([n, lv]) => {
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8.1); doc.setTextColor(...INK);
+      doc.text(clean(n), L, y);
+      if (lv) { doc.setFont("courier", "normal"); doc.setFontSize(6.9); doc.setTextColor(...MU); doc.text(clean(lv), L + LW, y, { align: "right" }); }
+      y += 4;
+    });
+    y += 3;
+  });
+  lhead("Langues");
+  CV.langues.forEach(([n, l]) => {
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.3); doc.setTextColor(...WHITE); doc.text(clean(n), L, y);
+    doc.setFont("courier", "normal"); doc.setFontSize(6.9); doc.setTextColor(...MU); doc.text(clean(l.split(",")[0]), L + LW, y, { align: "right" });
+    y += 4;
+  });
+  y += 3;
+  lhead("Atouts"); ltext(CV.atouts.join(" · "));
+  if (CV.interets.length) { y += 3; lhead("Centres d'intérêt"); ltext(CV.interets.join(" · ")); }
+
+  /* ---------- Colonne droite ---------- */
+  /* Couleurs de la partie droite : sombre (écran) ou blanche (impression) */
+  const T1 = PRINT ? [15, 23, 42] : WHITE, T2 = PRINT ? [51, 65, 85] : TXT, T3 = PRINT ? [100, 116, 139] : MU, T4 = PRINT ? [30, 41, 59] : INK;
+  const AT = PRINT ? rgb(css("--accent-fort")) : A;
+  y = 16;
+  const need = h => { if (y + h > H - 12) { doc.addPage(); page(); y = 18; } };
+  const rtext = (t, size, col, font = "helvetica", style = "normal", x = R, w = RW, lh = 1.4) => {
+    doc.setFont(font, style); doc.setFontSize(size); doc.setTextColor(...col);
+    const lines = doc.splitTextToSize(clean(t), w); need(lines.length * size * pt * lh);
+    doc.text(lines, x, y); y += lines.length * size * pt * lh;
+  };
+  /* Badge disponibilité */
+  doc.setFont("courier", "bold"); doc.setFontSize(7.4);
+  const st = clean(CV.statut), bw = doc.getTextWidth(st) + 9;
+  doc.setFillColor(...(PRINT ? [240, 253, 244] : mix(BG, OK, .12))); doc.setDrawColor(...(PRINT ? [134, 239, 172] : mix(BG, OK, .5))); doc.setLineWidth(.25);
+  doc.roundedRect(R, y - 3.6, bw, 5.6, 2.8, 2.8, "FD");
+  doc.setFillColor(...OK); doc.circle(R + 3, y - .8, .75, "F");
+  doc.setTextColor(...(PRINT ? [21, 128, 61] : [134, 239, 172])); doc.text(st, R + 5.5, y);
+  y += 11;
+  rtext(fullName, 27, T1, "helvetica", "bold", R, RW, 1.05); y += 1.5;
+  /* Accroche : partie normale + partie en italique colorée */
+  const a = clean(CV.accroche + " "), b = clean(CV.accrocheAccent + ".");
+  doc.setFont("helvetica", "normal"); doc.setFontSize(13); const aw = doc.getTextWidth(a);
+  doc.setFont("times", "italic"); doc.setFontSize(15); const bwid = doc.getTextWidth(b);
+  doc.setFont("helvetica", "normal"); doc.setFontSize(13); doc.setTextColor(...T4); doc.text(a, R, y);
+  let bx = R + aw, by = y;
+  if (aw + bwid > RW) { bx = R; by = y + 6.5; }
+  doc.setFont("times", "italic"); doc.setFontSize(15);
+  const bl = doc.splitTextToSize(b, 1e3)[0], chars = [...bl]; let cx = bx;
+  chars.forEach((ch, i) => { doc.setTextColor(...mix(A, V, i / Math.max(1, chars.length - 1))); doc.text(ch, cx, by); cx += doc.getTextWidth(ch); });
+  y = by + 7;
+  rtext(CV.profil, 8.8, T3, "helvetica", "normal", R, RW, 1.45);
+
+  let n = 0;
+  const rhead = t => {
+    need(16); y += 5;
+    n++;
+    doc.setFont("courier", "bold"); doc.setFontSize(9); doc.setTextColor(...AT); doc.text(String(n).padStart(2, "0"), R, y);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); doc.setTextColor(...T1); doc.text(clean(t), R + 8, y);
+    const tw = doc.getTextWidth(clean(t));
+    doc.setDrawColor(...(PRINT ? [226, 232, 240] : LN)); doc.setLineWidth(.25); doc.line(R + 11 + tw, y - 1.4, R + RW, y - 1.4);
+    grad(R, y + 2, 16, .7);
+    y += 7.5;
+  };
+  const bullet = t => {
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.5);
+    const lines = doc.splitTextToSize(clean(t), RW - 5); need(lines.length * 8.5 * pt * 1.35);
+    doc.setFillColor(...A); doc.circle(R + 1.2, y - 1.05, .55, "F");
+    doc.setTextColor(...T2); doc.text(lines, R + 4, y); y += lines.length * 8.5 * pt * 1.35;
+  };
+  const entry = (title, right, sub, x = R, w = RW) => {
+    need(10);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9.8); doc.setTextColor(...T1); doc.text(clean(title), x, y);
+    if (right) { doc.setFont("courier", "bold"); doc.setFontSize(7.6); doc.setTextColor(...AT); doc.text(clean(right), x + w, y, { align: "right" }); }
+    y += 4;
+    if (sub) rtext(sub, 8.2, T3, "helvetica", "normal", x, w);
+    y += .5;
+  };
+
+  rhead("Expériences");
+  CV.experiences.forEach(e => { entry(e.poste, e.dates, [e.entreprise, e.type].filter(Boolean).join(" · ")); e.points.forEach(bullet); y += 1.6; });
+  if (CV.projets.length) {
+    rhead("Projets phares");
+    CV.projets.forEach((p, i) => {
+      need(16);
+      const top = y - 3.6;
+      doc.setFont("courier", "bold"); doc.setFontSize(7.6); doc.setTextColor(...AT); doc.text(String(i + 1).padStart(2, "0"), R + 3, y);
+      entry(p.titre, p.contexte.replace(/^Projet\s+/i, ""), "", R + 10, RW - 10);
+      rtext(p.texte, 8.4, T2, "helvetica", "normal", R + 10, RW - 10, 1.35);
+      rtext(p.tags.join(" · "), 7.2, AT, "courier", "normal", R + 10, RW - 10, 1.35);
+      doc.setFillColor(...mix(A, V, .5)); doc.rect(R, top, .8, y - top - 2.4, "F");
+      y += 2.2;
+    });
+  }
+  if (CV.certifications.length) {
+    rhead("Certifications & labs");
+    CV.certifications.forEach(x => { entry(x.nom, x.date, x.detail); y += 1.4; });
+  }
+  rhead("Formation");
+  CV.formation.forEach(f => { entry(f.diplome, f.dates, [f.ecole, f.detail].filter(Boolean).join(" · ")); y += 1.3; });
+
+  /* Pied de page */
+  doc.setFont("courier", "normal"); doc.setFontSize(6.8); doc.setTextColor(...T3);
+  doc.text(clean(`$ contact --mail ${c.email} --tel ${c.telephone}`), R, H - 7);
+  doc.setProperties({ title: "CV " + fullName, author: fullName, subject: clean(CV.statut), keywords: CV.competences.flatMap(g => g.items.map(i => i[0])).join(", ") });
+  return doc;
+}
+
+/* ---------- Téléchargement ---------- */
+let dl = null;
+if (window.claude && typeof window.claude.use === "function") {
+  window.claude.use("downloads").then(n => { dl = n; }).catch(() => {});
+}
+document.querySelectorAll(".pdf-btn").forEach(b => b.addEventListener("click", async () => {
+  const msg = b.closest(".actions").nextElementSibling;
+  if (!window.jspdf) { msg.textContent = "Le générateur de PDF n'a pas pu se charger. Vérifie ta connexion et recharge la page."; return; }
+  msg.textContent = "Génération du PDF…";
+  try {
+    const mode = b.dataset.mode || "ecran";
+    const doc = buildPDF(mode);
+    const name = mode === "impression" ? CV.nomFichierPDF.replace(/\.pdf$/i, "_impression.pdf") : CV.nomFichierPDF;
+    if (dl) { await dl.save({ filename: name, data: doc.output("blob") }); msg.textContent = "PDF enregistré."; }
+    else { doc.save(name); msg.textContent = ""; }
+  } catch (e) {
+    console.error(e); const code = e && e.code;
+    msg.textContent = code === "declined" ? "Téléchargement annulé." :
+      code === "rate_limited" ? "Une demande est déjà ouverte, réessaie dans un instant." :
+      code === "host_unavailable" ? "Cette application ne peut pas enregistrer de fichier : ouvre la page dans un navigateur." :
+      "Le téléchargement n'a pas pu se faire ici.";
+  }
+}));
+}
+</script>
+</body>
+</html>
