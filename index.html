@@ -48,7 +48,8 @@ const CV = {
   contact: {
     telephone: "06 99 85 57 60",
     email: "firazbenammar@gmail.com",
-    ville: "Chilly-Mazarin (91)"
+    ville: "Chilly-Mazarin (91)",
+    site: "https://firazbenammar.github.io"
   },
   // Ajoute tes liens quand tu les as (laisse "" pour masquer)
   liens: [
@@ -588,13 +589,23 @@ function buildPDF(mode = "ecran") {
     doc.text("// " + clean(t).toUpperCase(), L, y); y += 1.8;
     doc.setDrawColor(...LN); doc.setLineWidth(.2); doc.line(L, y, L + LW, y); y += 4;
   };
-  const ltext = (t, size = 8.3, col = TXT, style = "normal") => {
+  const ltext = (t, size = 8.3, col = TXT, style = "normal", url = "") => {
     doc.setFont("helvetica", style); doc.setFontSize(size); doc.setTextColor(...col);
-    const lines = doc.splitTextToSize(clean(t), LW); doc.text(lines, L, y); y += lines.length * size * pt * 1.45;
+    const lines = doc.splitTextToSize(clean(t), LW);
+    const lh = size * pt * 1.45;
+    doc.text(lines, L, y);
+    if (url) {
+      const maxW = Math.max(...lines.map(ln => doc.getTextWidth(ln)));
+      doc.link(L, y - size * pt * 0.9, maxW, lines.length * lh, { url });
+    }
+    y += lines.length * lh;
   };
   lhead("Contact");
-  [c.telephone, c.email, c.ville].filter(Boolean).forEach(t => ltext(t, 8.3, INK));
-  liens.forEach(l => ltext(l.nom + " : " + l.url.replace(/^https?:\/\//, ""), 7.4, A));
+  if (c.telephone) ltext(c.telephone, 8.3, INK);
+  if (c.email) ltext(c.email, 8.3, INK, "normal", "mailto:" + c.email);
+  if (c.ville) ltext(c.ville, 8.3, INK);
+  if (okUrl(c.site)) ltext("CV en ligne : " + c.site.replace(/^https?:\/\//, ""), 7.5, A, "normal", c.site);
+  liens.forEach(l => ltext(l.nom + " : " + l.url.replace(/^https?:\/\//, ""), 7.4, A, "normal", l.url));
   y += 3.5;
   CV.competences.forEach(g => {
     lhead(g.groupe);
@@ -698,8 +709,15 @@ function buildPDF(mode = "ecran") {
   CV.formation.forEach(f => { entry(f.diplome, f.dates, [f.ecole, f.detail].filter(Boolean).join(" · ")); y += 1.3; });
 
   /* Pied de page */
-  doc.setFont("courier", "normal"); doc.setFontSize(6.8); doc.setTextColor(...T3);
+  doc.setFont("courier", "normal"); doc.setFontSize(6.4); doc.setTextColor(...T3);
   doc.text(clean(`$ contact --mail ${c.email} --tel ${c.telephone}`), R, H - 7);
+  if (okUrl(c.site)) {
+    const label = clean(c.site.replace(/^https?:\/\//, ""));
+    doc.setFont("courier", "bold"); doc.setTextColor(...AT);
+    const sw = doc.getTextWidth(label);
+    doc.text(label, R + RW, H - 7, { align: "right" });
+    doc.link(R + RW - sw, H - 7 - 6.4 * pt * 0.9, sw, 6.4 * pt * 1.4, { url: c.site });
+  }
   doc.setProperties({ title: "CV " + fullName, author: fullName, subject: clean(CV.statut), keywords: CV.competences.flatMap(g => g.items.map(i => i[0])).join(", ") });
   return doc;
 }
